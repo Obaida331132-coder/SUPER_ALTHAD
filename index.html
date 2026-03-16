@@ -3337,7 +3337,7 @@
             
             let html = '';
             if (specialOfferData) {
-                html = `<div class="offer-card" style="background:linear-gradient(145deg, ${specialOfferData.color}, ${specialOfferData.color}dd); cursor: pointer;" onclick="showSpecialOfferDetails()">
+                html = `<div class="offer-card" style="background:linear-gradient(145deg, ${specialOfferData.color}, ${specialOfferData.color}dd); cursor: pointer;" onclick="addSpecialOfferToCart()">
                     <div class="offer-timer-small">⏰ لفترة محدودة</div>
                     <div style="font-size:3rem; text-align: center; animation: bounce 2s infinite;">${specialOfferData.icon}</div>
                     <div style="font-size:1.5rem; font-weight: 800; text-align: center;">${specialOfferData.title}</div>
@@ -3351,10 +3351,40 @@
             document.getElementById('offersGrid').innerHTML = html;
         }
 
+        // دالة جديدة: إضافة العرض الخاص إلى السلة
+        function addSpecialOfferToCart() {
+            if (!specialOfferData) return;
+            
+            // إنشاء كائن منتج مؤقت للعرض الخاص
+            const offerProduct = {
+                id: 'special-offer',
+                name: specialOfferData.title,
+                price: specialOfferData.price,
+                image: specialOfferData.icon,
+                desc: specialOfferData.details
+            };
+            
+            // إضافة المنتج إلى السلة
+            cart.push({ 
+                id: Date.now(), 
+                name: offerProduct.name + ' - عرض خاص', 
+                price: offerProduct.price, 
+                quantity: 1, 
+                image: offerProduct.icon 
+            });
+            
+            // تحديث السلة
+            updateCart();
+            
+            // فتح السلة لتأكيد الإضافة
+            openCart();
+            
+            showToast('✅ تم إضافة العرض الخاص إلى السلة');
+        }
+
         function showSpecialOfferDetails() {
-            if (specialOfferData) {
-                showToast(`${specialOfferData.title}\n${specialOfferData.details}`);
-            }
+            // تم تعديل هذه الدالة لتستخدم الدالة الجديدة addSpecialOfferToCart
+            addSpecialOfferToCart();
         }
 
         // رؤية سريعة
@@ -3382,21 +3412,24 @@
         // ===== Firebase Module =====
     </script>
 
-    <!-- ===== Firebase Integration (Module) ===== -->
+    <!-- ===== Firebase Integration (Module) مع الكود الجديد ===== -->
     <script type="module">
+        // Import the functions you need from the SDKs you need
         import { initializeApp } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-app.js";
         import { getDatabase, ref, set, push, onValue, remove, update, get } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-database.js";
 
+        // Your web app's Firebase configuration - تم التحديث حسب طلبك
         const firebaseConfig = {
-            apiKey: "AIzaSyCK4gwDqXtlJ4VDAlkBpf0Iv1-1enUeGHM",
-            authDomain: "althad-market.firebaseapp.com",
-            databaseURL: "https://althad-market-default-rtdb.europe-west1.firebasedatabase.app",
-            projectId: "althad-market",
-            storageBucket: "althad-market.firebasestorage.app",
-            messagingSenderId: "423095849090",
-            appId: "1:423095849090:web:a3a1f3368e171e06c6a49b"
+            apiKey: "AIzaSyBTr5UJfUMlb2Sh8hJiEEHhvyCRrfRg4og",
+            authDomain: "superalthad.firebaseapp.com",
+            databaseURL: "https://superalthad-default-rtdb.europe-west1.firebasedatabase.app",
+            projectId: "superalthad",
+            storageBucket: "superalthad.firebasestorage.app",
+            messagingSenderId: "147388663244",
+            appId: "1:147388663244:web:46efa36651604f858d8969"
         };
 
+        // Initialize Firebase
         const app = initializeApp(firebaseConfig);
         const db = getDatabase(app);
 
